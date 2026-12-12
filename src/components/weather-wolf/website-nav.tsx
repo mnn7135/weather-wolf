@@ -22,7 +22,8 @@ import {
     MoonStarIcon,
     PawPrintIcon,
     SunIcon,
-    WindIcon
+    WindIcon,
+    InfoIcon
 } from 'lucide-react';
 import { Button } from '../ui/button';
 import { useWeatherContext } from '../providers/weatherDataProvider';
@@ -35,6 +36,7 @@ export function WebsiteNavagationMenu() {
     const weatherConfig = loadWeatherConfig();
     const config = loadAppConfig();
     const WEATHER_ICON_SIZE = 20;
+    const ALERT_ICON_SIZE = 10;
 
     // A helper function to get the correct icon for the weather condition.
     function getWeatherIcon(weatherCondition: string) {
@@ -80,7 +82,19 @@ export function WebsiteNavagationMenu() {
                                             className="from-muted/50 to-muted flex h-full w-full flex-col justify-end rounded-md bg-linear-to-b p-6 no-underline outline-hidden select-none focus:shadow-md"
                                             href={config.WEATHER_PAGE_ROUTE}
                                         >
-                                            <div className="">
+                                            <div className="flex flex-row">
+                                                {analysisService ? (
+                                                    analysisService.getActiveAlerts().length > 0 ? (
+                                                        <InfoIcon
+                                                            size={ALERT_ICON_SIZE}
+                                                            color="red"
+                                                        ></InfoIcon>
+                                                    ) : (
+                                                        <></>
+                                                    )
+                                                ) : (
+                                                    <></>
+                                                )}
                                                 {getWeatherIcon(
                                                     analysisService?.getCurrentWeatherCondition() ??
                                                         config.LOADING
@@ -139,7 +153,16 @@ export function WebsiteNavagationMenu() {
                 <div className={'text-2xl font-bold'}>{config.WEBSITE_NAME}</div>
             </div>
             <div className="flex flex-col pr-2">
-                <div className="flex flex-row justify-between pr-3 pl-3">
+                <div className="flex flex-row justify-between pr-2 pl-2">
+                    {analysisService ? (
+                        analysisService.getActiveAlerts().length > 0 ? (
+                            <InfoIcon size={ALERT_ICON_SIZE} color="red"></InfoIcon>
+                        ) : (
+                            <div className="w-2.5"></div>
+                        )
+                    ) : (
+                        <div className="w-2.5"></div>
+                    )}
                     <div className="">
                         {getWeatherIcon(
                             analysisService?.getCurrentWeatherCondition() ?? config.LOADING
