@@ -34,7 +34,7 @@ export function WebsiteNavagationMenu() {
     const todayWeatherData = liveWeatherData ? liveWeatherData[0] : null;
     const weatherConfig = loadWeatherConfig();
     const config = loadAppConfig();
-    const WEATHER_ICON_SIZE = 192;
+    const WEATHER_ICON_SIZE = 20;
 
     // A helper function to get the correct icon for the weather condition.
     function getWeatherIcon(weatherCondition: string) {
@@ -59,7 +59,7 @@ export function WebsiteNavagationMenu() {
                 return <CloudFogIcon size={WEATHER_ICON_SIZE} />;
             case weatherConfig.WEATHER_BREEZE:
                 return <WindIcon size={WEATHER_ICON_SIZE} />;
-            case 'LOADING':
+            case config.LOADING:
                 return <LoaderIcon size={WEATHER_ICON_SIZE}></LoaderIcon>;
         }
     }
@@ -83,14 +83,14 @@ export function WebsiteNavagationMenu() {
                                             <div className="">
                                                 {getWeatherIcon(
                                                     analysisService?.getCurrentWeatherCondition() ??
-                                                        ''
+                                                        config.LOADING
                                                 )}
                                             </div>
                                             <div className="mt-4 mb-2 text-lg font-medium">
                                                 {config.WEATHER_TITLE}
                                             </div>
                                             <p className="text-muted-foreground text-sm leading-tight">
-                                                {`${todayWeatherData?.tempf ? Math.round(todayWeatherData?.tempf) : '-'} ${config.DEGREE_FAHRENHEIGHT} `}
+                                                {`${todayWeatherData?.tempf ? Math.round(todayWeatherData?.tempf) : '--'} ${config.DEGREE_FAHRENHEIGHT} `}
                                                 {analysisService?.getCurrentWeatherCondition() ??
                                                     config.LOADING}
                                             </p>
@@ -139,9 +139,13 @@ export function WebsiteNavagationMenu() {
                 <div className={'text-2xl font-bold'}>{config.WEBSITE_NAME}</div>
             </div>
             <div className="flex flex-col pr-2">
-                <div>
-                    {`${todayWeatherData?.tempf ? Math.round(todayWeatherData?.tempf) : '-'} ${config.DEGREE_FAHRENHEIGHT} `}
-                    {analysisService?.getCurrentWeatherCondition() ?? config.LOADING}
+                <div className="flex flex-row justify-between pr-3 pl-3">
+                    <div className="">
+                        {getWeatherIcon(
+                            analysisService?.getCurrentWeatherCondition() ?? config.LOADING
+                        )}
+                    </div>
+                    {`${todayWeatherData?.tempf ? Math.round(todayWeatherData?.tempf) : '--'} ${config.DEGREE_FAHRENHEIGHT} `}
                 </div>
                 <div>
                     <Button size={'sm'} variant={'outline'}>
