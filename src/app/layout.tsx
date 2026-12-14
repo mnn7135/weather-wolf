@@ -34,7 +34,7 @@ export default function RootLayout({
                 <div className="flex-wrap">
                     <WeatherDataProvider>
                         <WebsiteNavagationMenu></WebsiteNavagationMenu>
-                        <div className="h-2 bg-gray-300"></div>
+                        <div className="h-20 bg-gray-300"></div>
                         <SmallPaddingBar></SmallPaddingBar>
                         <div className="p-2">{children}</div>
                         <SmallPaddingBar></SmallPaddingBar>

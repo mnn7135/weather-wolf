@@ -67,7 +67,7 @@ export function WebsiteNavagationMenu() {
     }
 
     return (
-        <div className="flex flex-row flex-wrap justify-between bg-gray-300 pt-2">
+        <div className="fixed z-90 flex h-20 w-full flex-row flex-wrap justify-between bg-gray-300 pt-2">
             <NavigationMenu viewport={false}>
                 <NavigationMenuList>
                     <NavigationMenuItem>
