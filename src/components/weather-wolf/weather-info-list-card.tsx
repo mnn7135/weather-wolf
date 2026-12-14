@@ -7,8 +7,10 @@ import { loadAppConfig } from '@/services/configs/app-config.service';
 interface WeatherInfoListCardProps {
     cardTitle?: string;
     weatherData: IWeatherData;
-    sunData: ISunDataResult;
+    sunData?: ISunDataResult;
     dataLabels: string[];
+    isHistoricalData?: boolean;
+    stretch?: boolean;
 }
 
 export default function WeatherInfoListCard(props: WeatherInfoListCardProps) {
@@ -22,25 +24,45 @@ export default function WeatherInfoListCard(props: WeatherInfoListCardProps) {
     }
 
     if (props.weatherData) {
-        weatherDataDisplay.push(
-            Math.round(props.weatherData.windspdmph_avg10m ?? 0) +
-                ' mph from ' +
-                helperService.getWindDirection(props.weatherData.winddir_avg10m ?? 0)
-        ); // Wind
-        weatherDataDisplay.push(
-            helperService.getPressureInMbar(props.weatherData.baromabsin) + ' mbar'
-        ); // Pressure
-        weatherDataDisplay.push(
-            Math.round(props.weatherData.windgustmph ?? 0) +
-                ' mph from ' +
-                helperService.getWindDirection(props.weatherData.winddir_avg10m ?? 0)
-        ); // Wind Gusts
-        weatherDataDisplay.push(helperService.getUVRisk(props.weatherData.uv)); // UV Index
-        weatherDataDisplay.push(props.weatherData.humidity + '%'); // Humidity
-        weatherDataDisplay.push(props.weatherData.hourlyrainin + ' in'); // Hourly Rainfall
-        weatherDataDisplay.push(
-            Math.round(props.weatherData.dewPoint) + ' ' + config.DEGREE_FAHRENHEIGHT
-        ); // Dew Point
+        if (props.isHistoricalData) {
+            weatherDataDisplay.push(props.weatherData.date.toLocaleDateString() ?? ''); // Date
+            weatherDataDisplay.push(
+                Math.round(props.weatherData.tempf) + ' ' + config.DEGREE_FAHRENHEIGHT
+            ); // Temp
+            weatherDataDisplay.push(Math.round(props.weatherData.baromabsin) + ' mbar'); // Pressure// Pressure
+            weatherDataDisplay.push(props.weatherData.humidity + '%'); // Humidity
+            weatherDataDisplay.push(
+                Math.round(props.weatherData.dewPoint) + ' ' + config.DEGREE_FAHRENHEIGHT
+            ); // Dew Point
+            weatherDataDisplay.push(
+                Math.round(props.weatherData.windspdmph_avg10m ?? 0) +
+                    ' mph from ' +
+                    helperService.getWindDirection(props.weatherData.winddir_avg10m ?? 0)
+            ); // Wind Speed
+            weatherDataDisplay.push(props.weatherData.dailyrainin + ' in'); // Daily Rainfall
+            weatherDataDisplay.push(props.weatherData.solarradiation + ' W/m^2'); // Solar Radiation
+            weatherDataDisplay.push(helperService.getUVRisk(props.weatherData.uv)); // UV Index
+        } else {
+            weatherDataDisplay.push(
+                Math.round(props.weatherData.windspdmph_avg10m ?? 0) +
+                    ' mph from ' +
+                    helperService.getWindDirection(props.weatherData.winddir_avg10m ?? 0)
+            ); // Wind
+            weatherDataDisplay.push(
+                helperService.getPressureInMbar(props.weatherData.baromabsin) + ' mbar'
+            ); // Pressure
+            weatherDataDisplay.push(
+                Math.round(props.weatherData.windgustmph ?? 0) +
+                    ' mph from ' +
+                    helperService.getWindDirection(props.weatherData.winddir_avg10m ?? 0)
+            ); // Wind Gusts
+            weatherDataDisplay.push(helperService.getUVRisk(props.weatherData.uv)); // UV Index
+            weatherDataDisplay.push(props.weatherData.humidity + '%'); // Humidity
+            weatherDataDisplay.push(props.weatherData.hourlyrainin + ' in'); // Hourly Rainfall
+            weatherDataDisplay.push(
+                Math.round(props.weatherData.dewPoint) + ' ' + config.DEGREE_FAHRENHEIGHT
+            ); // Dew Point
+        }
     }
 
     return (
@@ -49,7 +71,7 @@ export default function WeatherInfoListCard(props: WeatherInfoListCardProps) {
             data={weatherDataDisplay}
             cardTitle={props.cardTitle ?? ''}
             center={false}
-            stretch={false}
+            stretch={props.stretch ?? false}
             alllowLastLineBar={true}
         ></InfoListCard>
     );

@@ -34,8 +34,19 @@
         "Hourly Rainfall",
         "Dew Point"
     ],
-    "SUNRISE_SUNSET_DISCLAIMER": "* Sunrise and sunset data provided by https://sunrise-sunset.org/api.",
-    "MBAR_DISCLAIMER": "* One standard atmosphere of pressure equals 1013.25 millibars at sea level.",
+    "HISTORICAL_DATA_LABELS_LIST": [
+        "Date",
+        "Temperature",
+        "Pressure",
+        "Humidity",
+        "Dew Point",
+        "Wind Speed",
+        "Daily Rainfall",
+        "Solar Radiation",
+        "UV Index"
+    ],
+    "SUNRISE_SUNSET_DISCLAIMER": "Sunrise and sunset data provided by https://sunrise-sunset.org/api.",
+    "MBAR_DISCLAIMER": "One standard atmosphere of pressure equals 1013.25 millibars at sea level.",
     "LAST_PULL_FROM": "Last pull from",
     "LAST_MAINTENANCE": "Last maintenanced on 5/25/2025, 1:45:00 PM",
     "WEATHER_STATION_DISCLAIMER": "Phoenix Station is my personal AmbientWeather WS-2000 Smart Station.",
@@ -65,6 +76,7 @@
     "RADAR_TITLE": "Live Radar",
 
     "WEATHER_GRAPHS_TITLE": "Weather Graphs",
+    "LAST_YEAR_TODAY_TITLE": "Today Last Year",
     "WEATHER_GRAPHS_LOCATION_TEXT": "Current Location",
     "WEATHER_GRAPHS_LOCATION": "Victor, NY (Phoenix Station)",
 

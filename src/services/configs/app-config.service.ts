@@ -34,6 +34,8 @@ export interface IAppConfig {
     WIND_SPEED_MPH: string;
     WIND_SPEED_MPH_DIR: string;
     WEATHER_DATA_LABELS_LIST: string[];
+    HISTORICAL_DATA_LABELS_LIST: string[];
+    LAST_YEAR_TODAY_TITLE: string;
     SUNRISE_SUNSET_DISCLAIMER: string;
     MBAR_DISCLAIMER: string;
     LIVE_DATA_SECTION: string;
