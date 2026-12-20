@@ -97,6 +97,33 @@ describe('simple function test', () => {
         expect(actual).toBeDisabled();
     });
 
+    it('disables the submit button when live weather data is empty', async () => {
+        jest.mock('@/services/weather/weather-data.service', () => {
+            return {
+                hasSubmittedWeatherToday: jest.fn(() => {
+                    return true;
+                })
+            };
+        });
+
+        await act(async () => {
+            render(
+                <WeatherContext.Provider
+                    value={{
+                        ...WEATHER_PROVIDER_MOCK,
+                        liveWeatherData: []
+                    }}
+                >
+                    <Page />
+                </WeatherContext.Provider>
+            );
+        });
+
+        const actual = screen.getByText(appConfig.TOOLS_SUBMIT_BUTTON_TEXT);
+
+        expect(actual).toBeDisabled();
+    });
+
     it('enables the submit button when data is not submitted', async () => {
         jest.mock('@/services/weather/weather-data.service', () => {
             return {
