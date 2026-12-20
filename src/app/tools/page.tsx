@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react';
 
 const config: IAppConfig = loadAppConfig();
 
-export default function DataGraphsPage() {
+export default function ToolsPage() {
     const { liveWeatherData, submittedToday } = useWeatherContext();
     const todayWeatherData = liveWeatherData ? liveWeatherData[0] : null;
 

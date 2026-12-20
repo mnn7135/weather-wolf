@@ -13,7 +13,7 @@ import { ISunDataResult } from '@/types/weather/sun-data.domain';
 import { IWeatherData, IWeatherForecast } from '@/types/weather/weather-data.domain';
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
-interface WeatherContextType {
+export interface WeatherContextType {
     historicalWeatherData: IWeatherData[] | null;
     liveWeatherData: IWeatherData[] | null;
     sunData: ISunDataResult | null;
@@ -23,7 +23,7 @@ interface WeatherContextType {
     loading: boolean;
 }
 
-const WeatherContext = createContext<WeatherContextType>({
+export const WeatherContext = createContext<WeatherContextType>({
     historicalWeatherData: [],
     liveWeatherData: [],
     sunData: null,
