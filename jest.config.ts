@@ -210,8 +210,4 @@ const config: Config = {
 };
 
 // createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
-
-// This is not a proper way to handle this type conflict, but jest otherwise functions as expected,
-// so this is a temporary fix.
-// @ts-ignore
 export default createJestConfig(config);
