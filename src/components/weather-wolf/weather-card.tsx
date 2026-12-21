@@ -6,6 +6,7 @@ import {
     CloudLightning,
     CloudRainIcon,
     CloudSnowIcon,
+    CloudSunIcon,
     CloudyIcon,
     LoaderIcon,
     MoonStarIcon,
@@ -37,7 +38,7 @@ export default function WeatherCard(props: WeatherCardProps): JSX.Element {
             case config.WEATHER_CLOUDS:
                 return <CloudyIcon size={WEATHER_ICON_SIZE} />;
             case config.WEATHER_PARTLY_CLOUDS:
-                return <CloudyIcon size={WEATHER_ICON_SIZE} />;
+                return <CloudSunIcon size={WEATHER_ICON_SIZE} />;
             case config.WEATHER_STORM:
                 return <CloudLightning size={WEATHER_ICON_SIZE} />;
             case config.WEATHER_RAIN:

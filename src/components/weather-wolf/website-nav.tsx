@@ -23,7 +23,8 @@ import {
     PawPrintIcon,
     SunIcon,
     WindIcon,
-    InfoIcon
+    InfoIcon,
+    CloudSunIcon
 } from 'lucide-react';
 import { Button } from '../ui/button';
 import { useWeatherContext } from '../providers/weatherDataProvider';
@@ -46,7 +47,7 @@ export function WebsiteNavagationMenu() {
             case weatherConfig.WEATHER_CLOUDS:
                 return <CloudyIcon size={WEATHER_ICON_SIZE} />;
             case weatherConfig.WEATHER_PARTLY_CLOUDS:
-                return <CloudyIcon size={WEATHER_ICON_SIZE} />;
+                return <CloudSunIcon size={WEATHER_ICON_SIZE} />;
             case weatherConfig.WEATHER_STORM:
                 return <CloudLightning size={WEATHER_ICON_SIZE} />;
             case weatherConfig.WEATHER_RAIN:
