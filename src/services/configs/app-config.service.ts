@@ -42,7 +42,6 @@ export interface IAppConfig {
     HISTORICAL_DATA_SECTION: string;
     LAST_PULL_FROM: string;
     LAST_MAINTENANCE: string;
-    WEATHER_STATION_DISCLAIMER: string;
 
     /** Tools Page */
     TOOLS_TITLE: string;

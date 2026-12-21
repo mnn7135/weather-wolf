@@ -45,11 +45,10 @@
         "Solar Radiation",
         "UV Index"
     ],
-    "SUNRISE_SUNSET_DISCLAIMER": "Sunrise and sunset data provided by https://sunrise-sunset.org/api.",
+    "SUNRISE_SUNSET_DISCLAIMER": "Sunrise/Sunset data provided by https://sunrise-sunset.org/",
     "MBAR_DISCLAIMER": "One standard atmosphere of pressure equals 1013.25 millibars at sea level.",
     "LAST_PULL_FROM": "Last pull from",
     "LAST_MAINTENANCE": "Last maintenanced on 12/18/2026, 4:35:00 PM",
-    "WEATHER_STATION_DISCLAIMER": "Phoenix Station is my personal AmbientWeather WS-2000 Smart Station.",
 
     "TOOLS_TITLE": "Weather Tools",
     "TOOLS_SUBMIT_BUTTON_TEXT": "Submit Today's Data",

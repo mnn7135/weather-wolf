@@ -129,14 +129,12 @@ export default function WeatherPage() {
             </div>
             <br></br>
             <SmallPaddingBar></SmallPaddingBar>
-            <div className="p-1 font-semibold">
+            <div className="p-1 font-bold">
                 {`${config.LAST_MAINTENANCE} | `}
                 {`${config.LAST_PULL_FROM} ${liveWeatherData ? (liveWeatherData[0] ? new Date(liveWeatherData[0].date).toLocaleString('en-US', { timeZone: 'America/New_York' }) : 'Fetching...') : null}`}
             </div>
             <SmallPaddingBar></SmallPaddingBar>
-            <div className="p-1">{`${config.WEATHER_STATION_DISCLAIMER}`}</div>
-            <div className="p-1">{`${config.SUNRISE_SUNSET_DISCLAIMER}`}</div>
-            <div className="p-1">{`${config.MBAR_DISCLAIMER}`}</div>
+            <div className="p-1 text-sm font-semibold">{`${config.SUNRISE_SUNSET_DISCLAIMER} | ${config.MBAR_DISCLAIMER}`}</div>
         </div>
     );
 }
