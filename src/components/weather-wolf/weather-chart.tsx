@@ -13,63 +13,62 @@ import {
 import { useEffect, useState } from 'react';
 import IWeatherHelperService from '@/services/weather/weather-helper.service';
 import { ThinPaddingBar } from './padding-bar';
+import { IAppConfig, loadAppConfig } from '@/services/configs/app-config.service';
 
 interface WeatherChartProps {
     liveData?: IWeatherData[];
     historicalData?: IWeatherData[];
 }
 
-const LIVE_DATA = 'live';
-const HISTORICAL_DATA = 'historical';
-const TEMP_F = 'tempf';
+const appConfig: IAppConfig = loadAppConfig();
 
 const chartConfig = {
     tempf: {
-        label: 'Temperature (°F)',
+        label: appConfig.WEATHER_GRAPH_LABEL_LIST[0],
         color: 'var(--chart-1)'
     },
     feelsLike: {
-        label: 'Temperature (°F)',
+        label: appConfig.WEATHER_GRAPH_LABEL_LIST[1],
         color: 'var(--chart-2)'
     },
     dewPoint: {
-        label: 'Dew Point (°F)',
+        label: appConfig.WEATHER_GRAPH_LABEL_LIST[2],
         color: 'var(--chart-3)'
     },
     humidity: {
-        label: 'Humidity (%)',
+        label: appConfig.WEATHER_GRAPH_LABEL_LIST[3],
         color: 'var(--chart-4)'
     },
     hourlyrainin: {
-        label: 'Hourly Rainfall (in.)',
+        label: appConfig.WEATHER_GRAPH_LABEL_LIST[4],
         color: 'var(--chart-5)'
     },
     dailyrainin: {
-        label: 'Daily Rainfall (in.)',
+        label: appConfig.WEATHER_GRAPH_LABEL_LIST[5],
         color: 'var(--chart-5)'
     },
     baromabsin: {
-        label: 'Pressure (mbar)',
+        label: appConfig.WEATHER_GRAPH_LABEL_LIST[6],
         color: 'var(--chart-1)'
     },
     windspdmph_avg10m: {
-        label: 'Wind Speed (mph)',
+        label: appConfig.WEATHER_GRAPH_LABEL_LIST[7],
         color: 'var(--chart-2)'
     },
     winddir_avg10m: {
-        label: 'Wind Direction (\u00B0 from N)',
+        label: appConfig.WEATHER_GRAPH_LABEL_LIST[8],
         color: 'var(--chart-3)'
     },
     windgustmph: {
-        label: 'Wind Gust (mph)',
+        label: appConfig.WEATHER_GRAPH_LABEL_LIST[9],
         color: 'var(--chart-4)'
     },
     uv: {
-        label: 'UV Index',
+        label: appConfig.WEATHER_GRAPH_LABEL_LIST[10],
         color: 'var(--chart-5)'
     },
     solarradiation: {
-        label: 'Solar Radiation (W/m^2)',
+        label: appConfig.WEATHER_GRAPH_LABEL_LIST[11],
         color: 'var(--chart-1)'
     }
 } satisfies ChartConfig;
@@ -82,58 +81,84 @@ const axisMapper = (value: any) => {
     return `${localeTime}`;
 };
 
+const getSelectedGraphLabel = (selectedGraph: string) => {
+    return appConfig.WEATHER_GRAPH_LABEL_LIST.at(
+        appConfig.WEATHER_GRAPH_KEY_LIST.indexOf(selectedGraph)
+    );
+};
+
 export function WeatherChart(props: WeatherChartProps) {
-    const [selectedGraph, setSelectedGraph] = useState<string>(TEMP_F);
-    const [selectedDataSet, setSelectedDataSet] = useState<string>(LIVE_DATA);
+    const [selectedGraph, setSelectedGraph] = useState<string>(appConfig.WEATHER_GRAPH_KEY_LIST[0]);
+    const [selectedDataSet, setSelectedDataSet] = useState<string>(
+        appConfig.WEATHER_GRAPH_DATASET_LIST[0]
+    );
+    const [liveData, setLiveData] = useState<IWeatherData[]>();
+    const [historicalData, setHistoricalData] = useState<IWeatherData[]>();
     const [graphData, setGraphData] = useState<IWeatherData[]>();
     const helperService = new IWeatherHelperService();
-    const liveData: IWeatherData[] = [];
-    const historicalData: IWeatherData[] = [];
-    let count = 0;
 
-    if (props.liveData) {
-        for (const row of props.liveData) {
-            if (count % 12 == 0) {
-                liveData.push({
-                    ...row,
-                    baromabsin: helperService.getPressureInMbar(row.baromabsin)
-                });
-            }
-            count++;
+    useEffect(() => {
+        if (!graphData) {
+            setGraphData(liveData);
         }
-    }
-
-    count = 0;
-
-    if (props.historicalData) {
-        for (const row of props.historicalData) {
-            if (count % 2 == 0) {
-                historicalData.push({
-                    ...row
-                });
-            }
-            count++;
-        }
-    }
-
-    liveData.sort((a, b) => {
-        if (a.date < b.date) {
-            return 1;
-        }
-        return -1;
     });
 
-    historicalData.sort((a, b) => {
-        if (a.date < b.date) {
-            return 1;
+    useEffect(() => {
+        let count: number = 0;
+        let liveDataList: IWeatherData[] = [];
+
+        if (props.liveData) {
+            for (const row of props.liveData) {
+                if (count % 12 == 0) {
+                    liveDataList.push({
+                        ...row,
+                        baromabsin: helperService.getPressureInMbar(row.baromabsin)
+                    });
+                }
+                count++;
+            }
         }
-        return -1;
-    });
+
+        liveDataList.sort((a, b) => {
+            if (a.date < b.date) {
+                return 1;
+            }
+            return -1;
+        });
+
+        setLiveData(liveDataList);
+        setGraphData(liveDataList);
+    }, [props.liveData]);
+
+    useEffect(() => {
+        let count: number = 0;
+        let historicalDataList: IWeatherData[] = [];
+
+        if (props.historicalData) {
+            for (const row of props.historicalData) {
+                if (count % 2 == 0) {
+                    historicalDataList.push({
+                        ...row
+                    });
+                }
+                count++;
+            }
+        }
+
+        historicalDataList.sort((a, b) => {
+            if (a.date < b.date) {
+                return 1;
+            }
+            return -1;
+        });
+
+        setHistoricalData(historicalDataList);
+    }, [props.historicalData]);
 
     const handleWeatherData = async () => {
-        if (selectedDataSet == LIVE_DATA) {
+        if (selectedDataSet == appConfig.WEATHER_GRAPH_DATASET_LIST[0]) {
             setGraphData(liveData);
-        } else if (selectedDataSet == HISTORICAL_DATA) {
+        } else if (selectedDataSet == appConfig.WEATHER_GRAPH_DATASET_LIST[1]) {
             setGraphData(historicalData);
         }
     };
@@ -149,52 +174,78 @@ export function WeatherChart(props: WeatherChartProps) {
                     onValueChange={(value) => {
                         setSelectedGraph(value);
                     }}
-                    defaultValue="tempf"
+                    defaultValue={appConfig.WEATHER_GRAPH_KEY_LIST[0]}
                 >
-                    <SelectTrigger className="w-[250px]">
-                        <SelectValue placeholder="Select a data element to view." />
+                    <SelectTrigger className="w-62.5">
+                        <SelectValue placeholder={''} />
                     </SelectTrigger>
                     <SelectContent>
                         <SelectGroup>
-                            <SelectLabel>Conditions</SelectLabel>
-                            <SelectItem value="tempf">Outdoor Temperature</SelectItem>
-                            {selectedDataSet == LIVE_DATA ? (
-                                <SelectItem value="feelsLike">Feels Like Temperature</SelectItem>
+                            <SelectLabel>
+                                {appConfig.WEATHER_GRAPH_DATA_SELECT_OPTIONS_GROUPS_LIST[0]}
+                            </SelectLabel>
+                            <SelectItem value={appConfig.WEATHER_GRAPH_KEY_LIST[0]}>
+                                {appConfig.WEATHER_GRAPH_DATA_SELECT_OPTIONS_LIST[0]}
+                            </SelectItem>
+                            {selectedDataSet == appConfig.WEATHER_GRAPH_DATASET_LIST[0] ? (
+                                <SelectItem value={appConfig.WEATHER_GRAPH_KEY_LIST[1]}>
+                                    {appConfig.WEATHER_GRAPH_DATA_SELECT_OPTIONS_LIST[1]}
+                                </SelectItem>
                             ) : (
                                 <></>
                             )}
-                            <SelectItem value="dewPoint">Dew Point</SelectItem>
-                            <SelectItem value="humidity">Humidity</SelectItem>
-                            {selectedDataSet == LIVE_DATA ? (
-                                <SelectItem value="hourlyrainin">Hourly Rainfall</SelectItem>
+                            <SelectItem value={appConfig.WEATHER_GRAPH_KEY_LIST[2]}>
+                                {appConfig.WEATHER_GRAPH_DATA_SELECT_OPTIONS_LIST[2]}
+                            </SelectItem>
+                            <SelectItem value={appConfig.WEATHER_GRAPH_KEY_LIST[3]}>
+                                {appConfig.WEATHER_GRAPH_DATA_SELECT_OPTIONS_LIST[3]}
+                            </SelectItem>
+                            {selectedDataSet == appConfig.WEATHER_GRAPH_DATASET_LIST[0] ? (
+                                <SelectItem value={appConfig.WEATHER_GRAPH_KEY_LIST[4]}>
+                                    {appConfig.WEATHER_GRAPH_DATA_SELECT_OPTIONS_LIST[4]}
+                                </SelectItem>
                             ) : (
                                 <></>
                             )}
-                            {selectedDataSet == HISTORICAL_DATA ? (
-                                <SelectItem value="dailyrainin">Daily Rainfall</SelectItem>
+                            {selectedDataSet == appConfig.WEATHER_GRAPH_DATASET_LIST[1] ? (
+                                <SelectItem value={appConfig.WEATHER_GRAPH_KEY_LIST[5]}>
+                                    {appConfig.WEATHER_GRAPH_DATA_SELECT_OPTIONS_LIST[5]}
+                                </SelectItem>
                             ) : (
                                 <></>
                             )}
-                            <SelectItem value="baromabsin">Pressure</SelectItem>
+                            <SelectItem value={appConfig.WEATHER_GRAPH_KEY_LIST[6]}>
+                                {appConfig.WEATHER_GRAPH_DATA_SELECT_OPTIONS_LIST[6]}
+                            </SelectItem>
                         </SelectGroup>
                         <SelectGroup>
-                            <SelectLabel>Wind</SelectLabel>
-                            <SelectItem value="windspdmph_avg10m">
-                                {'Wind Speed (Average)'}
+                            <SelectLabel>
+                                {appConfig.WEATHER_GRAPH_DATA_SELECT_OPTIONS_GROUPS_LIST[1]}
+                            </SelectLabel>
+                            <SelectItem value={appConfig.WEATHER_GRAPH_KEY_LIST[7]}>
+                                {appConfig.WEATHER_GRAPH_DATA_SELECT_OPTIONS_LIST[7]}
                             </SelectItem>
-                            <SelectItem value="winddir_avg10m">
-                                {'Wind Direction (\u00B0 from N)'}
+                            <SelectItem value={appConfig.WEATHER_GRAPH_KEY_LIST[8]}>
+                                {appConfig.WEATHER_GRAPH_DATA_SELECT_OPTIONS_LIST[8]}
                             </SelectItem>
-                            {selectedDataSet == LIVE_DATA ? (
-                                <SelectItem value="windgustmph">{'Maximum Wind Gusts'}</SelectItem>
+                            {selectedDataSet == appConfig.WEATHER_GRAPH_DATASET_LIST[0] ? (
+                                <SelectItem value={appConfig.WEATHER_GRAPH_KEY_LIST[9]}>
+                                    {appConfig.WEATHER_GRAPH_DATA_SELECT_OPTIONS_LIST[9]}
+                                </SelectItem>
                             ) : (
                                 <></>
                             )}
                         </SelectGroup>
                         <SelectGroup>
-                            <SelectLabel>Solar</SelectLabel>
-                            <SelectItem value="uv">UV Index</SelectItem>
-                            <SelectItem value="solarradiation">Solar Radiation</SelectItem>
+                            <SelectLabel>
+                                {appConfig.WEATHER_GRAPH_DATA_SELECT_OPTIONS_GROUPS_LIST[2]}
+                            </SelectLabel>
+                            <SelectItem value={appConfig.WEATHER_GRAPH_KEY_LIST[10]}>
+                                {appConfig.WEATHER_GRAPH_DATA_SELECT_OPTIONS_LIST[10]}
+                            </SelectItem>
+                            <SelectItem value={appConfig.WEATHER_GRAPH_KEY_LIST[11]}>
+                                {appConfig.WEATHER_GRAPH_DATA_SELECT_OPTIONS_LIST[11]}
+                            </SelectItem>
                         </SelectGroup>
                     </SelectContent>
                 </Select>
@@ -202,15 +253,19 @@ export function WeatherChart(props: WeatherChartProps) {
                     onValueChange={(value) => {
                         setSelectedDataSet(value);
                     }}
-                    defaultValue="live"
+                    defaultValue={appConfig.WEATHER_GRAPH_DATASET_LIST[0]}
                 >
-                    <SelectTrigger className="w-[250px]">
-                        <SelectValue placeholder="Select a data element to view." />
+                    <SelectTrigger className="w-62.5">
+                        <SelectValue placeholder={''} />
                     </SelectTrigger>
                     <SelectContent>
                         <SelectGroup>
-                            <SelectItem value={LIVE_DATA}>Live (Last 24 Hours)</SelectItem>
-                            <SelectItem value={HISTORICAL_DATA}>Historical</SelectItem>
+                            <SelectItem value={appConfig.WEATHER_GRAPH_DATASET_LIST[0]}>
+                                {appConfig.WEATHER_GRAPH_DATASET_LABEL_LIST[0]}
+                            </SelectItem>
+                            <SelectItem value={appConfig.WEATHER_GRAPH_DATASET_LIST[1]}>
+                                {appConfig.WEATHER_GRAPH_DATASET_LABEL_LIST[1]}
+                            </SelectItem>
                         </SelectGroup>
                     </SelectContent>
                 </Select>
@@ -219,8 +274,9 @@ export function WeatherChart(props: WeatherChartProps) {
             <ThinPaddingBar></ThinPaddingBar>
             <br></br>
             <ChartLineDefault
+                footerNotes={getSelectedGraphLabel(selectedGraph)}
                 chartData={graphData as any[]}
-                xAxisKey={'date'}
+                xAxisKey={appConfig.WEATHER_GRAPH_KEY_LIST[12]}
                 xAxisLabelMapper={axisMapper}
                 yAxisKey={selectedGraph}
                 chartConfig={chartConfig}
